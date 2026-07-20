@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roshan Jora - Data Analyst Resume</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+        }
+        
+        .download-bar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 15px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .download-btn {
+            background: white;
+            color: #667eea;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 20px auto;
+            background: white;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            font-weight: 300;
+            margin-bottom: 20px;
+            opacity: 0.95;
+        }
+        
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            font-size: 0.95em;
+        }
+        
+        .contact-info a {
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: opacity 0.3s;
+        }
+        
+        .contact-info a:hover {
+            opacity: 0.8;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .section {
+            margin-bottom: 35px;
+        }
+        
+        .section-title {
+            font-size: 1.5em;
+            color: #667eea;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .entry {
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .entry:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+        
+        .entry-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 5px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .entry-title {
+            font-size: 1.1em;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .entry-meta {
+            font-size: 0.95em;
+            color: #667eea;
+            font-weight: 500;
+        }
+        
+        .entry-date {
+            font-size: 0.9em;
+            color: #999;
+            font-style: italic;
+        }
+        
+        .entry-description {
+            color: #555;
+            margin-top: 8px;
+            line-height: 1.7;
+        }
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .skill-item {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 6px;
+            text-align: center;
+            font-weight: 500;
+            box-shadow: 0 4px 6px rgba(102, 126, 234, 0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .skill-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(102, 126, 234, 0.3);
+        }
+        
+        .skill-category {
+            margin-bottom: 20px;
+        }
+        
+        .skill-category-title {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1.05em;
+        }
+        
+        .proficiency-bar {
+            background: #eee;
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 5px;
+        }
+        
+        .proficiency {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            border-radius: 4px;
+        }
+        
+        .advanced {
+            width: 90%;
+        }
+        
+        .intermediate {
+            width: 75%;
+        }
+        
+        .beginner {
+            width: 60%;
+        }
+        
+        .badge {
+            display: inline-block;
+            background: #f0f0f0;
+            color: #667eea;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            margin: 3px;
+            font-weight: 500;
+        }
+        
+        .highlight {
+            background: #fff3cd;
+            padding: 15px;
+            border-left: 4px solid #667eea;
+            border-radius: 4px;
+            margin-top: 15px;
+        }
+        
+        .highlight p {
+            margin: 5px 0;
+            color: #333;
+        }
+        
+        .footer {
+            background: #f9f9f9;
+            padding: 20px 40px;
+            text-align: center;
+            color: #999;
+            font-size: 0.9em;
+            border-top: 1px solid #eee;
+        }
+        
+        @media print {
+            body {
+                background: white;
+            }
+            .container {
+                max-width: 100%;
+                box-shadow: none;
+                margin: 0;
+                border-radius: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="download-bar">
+        <button class="download-btn" onclick="downloadResume()">
+            📥 Download Resume (PDF)
+        </button>
+    </div>
+    <div class="container">
+        <!-- HEADER -->
+        <div class="header">
+            <h1>ROSHAN JORA</h1>
+            <p>Data Analyst | B.Sc. CSIT Student (4th Semester)</p>
+            <div class="contact-info">
+                <a href="tel:+977-9702027438">📱 +977-9702027438</a>
+                <a href="mailto:roshanjora88@gmail.com">✉️ roshanjora88@gmail.com</a>
+                <a href="https://github.com/Roshan246810" target="_blank">🔗 GitHub</a>
+                <a href="https://linkedin.com/in/roshan-jora-988244326" target="_blank">💼 LinkedIn</a>
+            </div>
+        </div>
+        
+        <!-- CONTENT -->
+        <div class="content">
+            <!-- PROFESSIONAL SUMMARY -->
+            <section class="section">
+                <div class="section-title">Professional Summary</div>
+                <p style="color: #555; line-height: 1.8;">
+                    Dedicated and results-oriented Data Analyst with strong proficiency in SQL, Python, Excel, and Power BI. Currently pursuing B.Sc. in Computer Science & IT (4th Semester) in Nepal. Passionate about transforming raw data into actionable business insights through data visualization, statistical analysis, and reporting. Seeking internship or entry-level opportunities to contribute analytical skills to data-driven decision-making.
+                </p>
+            </section>
+            
+            <!-- TECHNICAL SKILLS -->
+            <section class="section">
+                <div class="section-title">Technical Skills</div>
+                
+                <div class="skill-category">
+                    <div class="skill-category-title">Programming & Databases</div>
+                    <div class="skills-grid">
+                        <div class="skill-item">Python (Advanced)</div>
+                        <div class="skill-item">SQL (Intermediate)</div>
+                        <div class="skill-item">HTML & CSS</div>
+                        <div class="skill-item">JavaScript</div>
+                    </div>
+                </div>
+                
+                <div class="skill-category">
+                    <div class="skill-category-title">Data Analysis & Visualization</div>
+                    <div class="skills-grid">
+                        <div class="skill-item">Excel (Advanced)</div>
+                        <div class="skill-item">Power BI (Intermediate)</div>
+                        <div class="skill-item">Pandas (Advanced)</div>
+                        <div class="skill-item">NumPy</div>
+                        <div class="skill-item">Matplotlib</div>
+                        <div class="skill-item">Data Cleaning</div>
+                    </div>
+                </div>
+                
+                <div class="skill-category">
+                    <div class="skill-category-title">Tools & Platforms</div>
+                    <div class="skills-grid">
+                        <div class="skill-item">Jupyter Notebook</div>
+                        <div class="skill-item">Git & GitHub</div>
+                        <div class="skill-item">VS Code</div>
+                        <div class="skill-item">Statistical Analysis</div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- PROFICIENCY LEVELS -->
+            <section class="section">
+                <div class="section-title">Skill Proficiency</div>
+                
+                <div style="margin-bottom: 15px;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                        <span style="font-weight: 500;">Python</span>
+                        <span style="color: #667eea; font-weight: 500;">Advanced</span>
+                    </div>
+                    <div class="proficiency-bar"><div class="proficiency advanced"></div></div>
+                </div>
+                
+                <div style="margin-bottom: 15px;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                        <span style="font-weight: 500;">Excel & Pivot Tables</span>
+                        <span style="color: #667eea; font-weight: 500;">Advanced</span>
+                    </div>
+                    <div class="proficiency-bar"><div class="proficiency advanced"></div></div>
+                </div>
+                
+                <div style="margin-bottom: 15px;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                        <span style="font-weight: 500;">SQL</span>
+                        <span style="color: #667eea; font-weight: 500;">Intermediate</span>
+                    </div>
+                    <div class="proficiency-bar"><div class="proficiency intermediate"></div></div>
+                </div>
+                
+                <div style="margin-bottom: 15px;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                        <span style="font-weight: 500;">Power BI</span>
+                        <span style="color: #667eea; font-weight: 500;">Intermediate</span>
+                    </div>
+                    <div class="proficiency-bar"><div class="proficiency intermediate"></div></div>
+                </div>
+                
+                <div style="margin-bottom: 15px;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                        <span style="font-weight: 500;">Data Visualization</span>
+                        <span style="color: #667eea; font-weight: 500;">Advanced</span>
+                    </div>
+                    <div class="proficiency-bar"><div class="proficiency advanced"></div></div>
+                </div>
+            </section>
+            
+            <!-- PROJECTS & EXPERIENCE -->
+            <section class="section">
+                <div class="section-title">Key Projects</div>
+                
+                <div class="entry">
+                    <div class="entry-header">
+                        <div class="entry-title">Sales Dashboard</div>
+                        <div class="entry-date">2025 - 2026</div>
+                    </div>
+                    <div class="entry-meta">Excel | Data Visualization</div>
+                    <div class="entry-description">
+                        Designed an interactive sales dashboard using Excel with pivot tables, slicers, and advanced charts to track sales performance, trends, and KPIs across different regions and product categories.
+                    </div>
+                </div>
+                
+                <div class="entry">
+                    <div class="entry-header">
+                        <div class="entry-title">SQL Sales Analysis</div>
+                        <div class="entry-date">2025 - 2026</div>
+                    </div>
+                    <div class="entry-meta">SQL | Database Queries</div>
+                    <div class="entry-description">
+                        Developed complex SQL queries to analyze sales performance, calculate revenue metrics, identify top performers, and generate reports for data-driven business decisions.
+                    </div>
+                </div>
+                
+                <div class="entry">
+                    <div class="entry-header">
+                        <div class="entry-title">Python Data Analysis</div>
+                        <div class="entry-date">2025 - 2026</div>
+                    </div>
+                    <div class="entry-meta">Python | Pandas | Matplotlib</div>
+                    <div class="entry-description">
+                        Cleaned and processed unstructured datasets using Pandas, performed statistical analysis, created visualizations with Matplotlib, and generated actionable insights from business data.
+                    </div>
+                </div>
+                
+                <div class="entry">
+                    <div class="entry-header">
+                        <div class="entry-title">Weather Data Analysis</div>
+                        <div class="entry-date">2026</div>
+                    </div>
+                    <div class="entry-meta">Python | Jupyter | GitHub</div>
+                    <div class="entry-description">
+                        Analyzed historical weather patterns using Python and Jupyter Notebook. Performed exploratory data analysis, created visualizations to identify trends, and documented findings. Repository: <a href="https://github.com/Roshan246810/weather-data-analysis" style="color: #667eea;">github.com/Roshan246810/weather-data-analysis</a>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- CERTIFICATIONS -->
+            <section class="section">
+                <div class="section-title">Certifications & Achievements</div>
+                
+                <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 15px;">
+                    <span class="badge">✓ Red Hat Certificate of Attendance (RH104-9.1)</span>
+                    <span class="badge">✓ Introduction to MS Excel</span>
+                    <span class="badge">✓ Python for Everybody (Kaggle)</span>
+                    <span class="badge">✓ Data Analytics Achievement</span>
+                    <span class="badge">✓ Professional Development Certification</span>
+                </div>
+            </section>
+            
+            <!-- EDUCATION -->
+            <section class="section">
+                <div class="section-title">Education</div>
+                
+                <div class="entry">
+                    <div class="entry-header">
+                        <div class="entry-title">B.Sc. in Computer Science & IT (CSIT)</div>
+                        <div class="entry-date">Current (4th Semester)</div>
+                    </div>
+                    <div class="entry-meta">Nepal</div>
+                    <div class="entry-description">
+                        Pursuing degree with focus on data science, databases, and analytics. Relevant coursework: Database Systems, Data Structures, Statistics, and Web Development.
+                    </div>
+                </div>
+            </section>
+            
+            <!-- ADDITIONAL EXPERTISE -->
+            <section class="section">
+                <div class="section-title">Core Competencies</div>
+                
+                <div class="highlight">
+                    <p><strong>✓ Data Analysis:</strong> Extract patterns, trends, and insights from complex datasets</p>
+                    <p><strong>✓ Data Visualization:</strong> Create compelling dashboards and visual stories for stakeholders</p>
+                    <p><strong>✓ SQL Reporting:</strong> Design efficient queries and automate reporting processes</p>
+                    <p><strong>✓ Automation:</strong> Build Python scripts to automate repetitive data tasks</p>
+                    <p><strong>✓ Dashboard Design:</strong> Develop interactive Power BI and Excel dashboards</p>
+                    <p><strong>✓ Problem Solving:</strong> Approach complex data challenges with analytical thinking</p>
+                </div>
+            </section>
+            
+            <!-- INTERESTS -->
+            <section class="section">
+                <div class="section-title">Professional Interests</div>
+                <p style="color: #555;">
+                    Data-driven decision making • Business Intelligence • Data Visualization • Statistical Analysis • Machine Learning • Database Management • Business Analytics • Data Science
+                </p>
+            </section>
+        </div>
+        
+        <!-- FOOTER -->
+        <div class="footer">
+            <p>© 2026 Roshan Jora | Data Analyst Portfolio | Last Updated: 2026</p>
+        </div>
+    </div>
+    
+    <script>
+            function downloadResume() {
+                const element = document.querySelector('.container');
+                const opt = {
+                    margin: 10,
+                    filename: 'Roshan_Jora_Resume.pdf',
+                    image: { type: 'jpeg', quality: 0.98 },
+                    html2canvas: { scale: 2 },
+                    jsPDF: { orientation: 'portrait', unit: 'mm', format: 'a4' }
+                };
+            
+                // If html2pdf library is available, use it
+                if (typeof html2pdf !== 'undefined') {
+                    html2pdf().set(opt).from(element).save();
+                } else {
+                    // Fallback: Print to PDF
+                    window.print();
+                }
+            }
+    </script>
+    
+    <!-- HTML to PDF Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</body>
+
+</html>
