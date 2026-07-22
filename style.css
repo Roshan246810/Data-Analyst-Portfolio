@@ -174,7 +174,7 @@ header {
 
 .hero-left h3{
 
-    color: #ffffff;
+    color: #333333;
 
     font-size:26px;
 
@@ -286,9 +286,9 @@ header {
 
     padding:14px 28px;
 
-    border:2px solid #2563eb;
+    border:2px solid #1d4ed8;
 
-    color:#2563eb;
+    color:#1d4ed8;
 
     text-decoration:none;
 
@@ -302,7 +302,7 @@ header {
 
 .btn-outline:hover{
 
-    background:#2563eb;
+    background:#1d4ed8;
 
     color:#fff;
 
@@ -511,21 +511,13 @@ header {
 
 
 .expertise-card{
-
     background:#ffffff;
-
     border-radius:20px;
-
     padding:30px 25px;
-
     box-shadow: 0 12px 30px rgba(102, 126, 234, 0.1);
-
     transition:transform .3s, box-shadow .3s;
-
-    text-align:left;
-
+    text-align:center;
     border-left: 4px solid #667eea;
-
 }
 
 
@@ -541,19 +533,25 @@ header {
 
 
 .expertise-card i{
-
-    font-size:32px;
-
+    font-size: 28px;
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-
     -webkit-background-clip: text;
-
     -webkit-text-fill-color: transparent;
-
     background-clip: text;
+    margin-bottom: 18px;
+    width: 60px;
+    height: 60px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+    color: #667eea;
+    transition: transform .3s ease;
+}
 
-    margin-bottom:18px;
-
+.expertise-card i:hover {
+    transform: scale(1.1);
 }
 
 
@@ -990,7 +988,7 @@ header {
 
 .certificate-card h3{
 
-    color:#667eea;
+    color:#5b21b6;
 
     margin-bottom:15px;
 
@@ -1194,7 +1192,7 @@ header {
 
     font-size:42px;
 
-    color:#2563eb;
+    color:#1d4ed8;
 
     margin-bottom:20px;
 
@@ -1214,7 +1212,7 @@ header {
 
 .contact a{
 
-    color:#2563eb;
+    color:#1d4ed8;
 
     text-decoration:none;
 
@@ -1230,35 +1228,54 @@ header {
 
 
 
+
 /* =====================================
 
    FOOTER
 
 ===================================== */
 
-
-
 footer{
-
     background:#111827;
-
     color:#fff;
-
     text-align:center;
-
     padding:25px;
-
     margin-top:40px;
-
 }
 
+/* =====================================
+   BACK TO TOP BUTTON
+===================================== */
 
+#topBtn {
+    display: none;
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 1001;
+    border: none;
+    outline: none;
+    background-color: #667eea;
+    color: white;
+    cursor: pointer;
+    padding: 12px 16px;
+    border-radius: 50%;
+    font-size: 20px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, .2);
+    transition: background-color .3s, transform .3s;
+}
+
+#topBtn:hover {
+    background-color: #764ba2;
+    transform: translateY(-5px);
+}
 
 /* =====================================
 
    RESPONSIVE DESIGN
 
 ===================================== */
+
 
 
 

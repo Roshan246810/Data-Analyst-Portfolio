@@ -101,87 +101,66 @@ hiddenElements.forEach(el=>{
 // ===============================
 
 const sections = document.querySelectorAll("section");
-
 const navLinks = document.querySelectorAll("nav ul li a");
 
-window.addEventListener("scroll", () => {
-
-    let current = "";
-
-    sections.forEach(section => {
-
-        const sectionTop = section.offsetTop - 120;
-
-        if(pageYOffset >= sectionTop){
-
-            current = section.getAttribute("id");
-
+const throttle = (func, limit) => {
+    let inProgress = false;
+    return (...args) => {
+        if (!inProgress) {
+            func(...args);
+            inProgress = true;
+            setTimeout(() => (inProgress = false), limit);
         }
+    };
+};
 
+const handleScroll = () => {
+    let current = "";
+    sections.forEach(section => {
+        const sectionTop = section.offsetTop - 120;
+        if (window.pageYOffset >= sectionTop) {
+            current = section.getAttribute("id");
+        }
     });
 
     navLinks.forEach(link => {
-
         link.classList.remove("active");
-
-        if(link.getAttribute("href") === "#" + current){
-
+        if (link.getAttribute("href") === "#" + current) {
             link.classList.add("active");
-
         }
-
     });
+};
 
-});
+window.addEventListener("scroll", throttle(handleScroll, 100));
 
+// ===============================
+// Dynamic Copyright Year
+// ===============================
+
+const yearSpan = document.getElementById("current-year");
+if (yearSpan) {
+    yearSpan.textContent = new Date().getFullYear();
+}
 
 // ===============================
 // Back To Top Button
 // ===============================
 
-const topBtn = document.createElement("button");
+const topBtn = document.getElementById("topBtn");
 
-topBtn.innerHTML = "⬆";
-
-topBtn.id = "topBtn";
-
-document.body.appendChild(topBtn);
-
-topBtn.style.position = "fixed";
-topBtn.style.bottom = "25px";
-topBtn.style.right = "25px";
-topBtn.style.padding = "12px 16px";
-topBtn.style.fontSize = "20px";
-topBtn.style.border = "none";
-topBtn.style.borderRadius = "50%";
-topBtn.style.background = "#2563eb";
-topBtn.style.color = "#fff";
-topBtn.style.cursor = "pointer";
-topBtn.style.display = "none";
-topBtn.style.boxShadow = "0 10px 20px rgba(0,0,0,.2)";
-
-window.addEventListener("scroll",()=>{
-
-    if(window.scrollY>400){
-
-        topBtn.style.display="block";
-
-    }else{
-
-        topBtn.style.display="none";
-
-    }
-
-});
-
-topBtn.addEventListener("click",()=>{
-
-    window.scrollTo({
-
-        top:0,
-
-        behavior:"smooth"
-
+if (topBtn) {
+    window.addEventListener("scroll", () => {
+        if (window.scrollY > 400) {
+            topBtn.style.display = "block";
+        } else {
+            topBtn.style.display = "none";
+        }
     });
 
-});
+    topBtn.addEventListener("click", () => {
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    });
+}
