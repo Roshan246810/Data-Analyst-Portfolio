@@ -28,7 +28,7 @@ https://roshan-jora-data-analyst.netlify.app
 ## 📂 Featured Projects
 
 - HR Analytics Dashboard
-- Superstore Sales Dashboard
+- Superstore Sales Performance Analysis
 - Python Data Analysis
 
 ## 📜 Certificates
