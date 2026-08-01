@@ -27,7 +27,7 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 // Typing Effect
 // ===============================
 
-const text = "Aspiring Data Analyst";
+const text = "Data Analyst";
 const typingElement = document.querySelector(".hero h2");
 
 let index = 0;
